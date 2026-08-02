@@ -1,10 +1,35 @@
 import { useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
-import { WebGPURenderer } from 'three/webgpu'
+import { NodeMaterial, WebGPURenderer } from 'three/webgpu'
+import {
+  Break,
+  Fn,
+  If,
+  Loop,
+  cameraPosition,
+  clamp,
+  dot,
+  exp,
+  float,
+  mix,
+  modelWorldMatrixInverse,
+  positionGeometry,
+  pow,
+  smoothstep,
+  texture3D,
+  time,
+  uniform,
+  varying,
+  vec3,
+  vec4,
+} from 'three/tsl'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js'
 import { EXRLoader } from 'three/addons/loaders/EXRLoader.js'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+import { ImprovedNoise } from 'three/addons/math/ImprovedNoise.js'
+import { SkyMesh } from 'three/addons/objects/SkyMesh.js'
+import { RaymarchingBox } from 'three/addons/tsl/utils/Raymarching.js'
 import './App.css'
 
 type NumericArray = number[]
@@ -69,6 +94,31 @@ type ViewerHandle = {
   controls: OrbitControls
   radius: number
   applyView: (viewId: ViewId) => void
+  setCloudSettings: (settings: CloudSettings) => void
+}
+
+type CloudSettings = {
+  enabled: boolean
+  coverage: number
+  density: number
+  scale: number
+  elevation: number
+}
+
+type CloudVolume = {
+  mesh: THREE.Mesh
+  texture: THREE.Data3DTexture
+  material: NodeMaterial
+  setSettings: (settings: CloudSettings) => void
+  setSunDirection: (direction: THREE.Vector3) => void
+}
+
+const DEFAULT_CLOUD_SETTINGS: CloudSettings = {
+  enabled: true,
+  coverage: 0.56,
+  density: 0.92,
+  scale: 3.2,
+  elevation: 0.45,
 }
 
 type WebGPUAdapterLimits = {
@@ -158,6 +208,232 @@ function disposeObject(object: THREE.Object3D) {
   })
 }
 
+function createWorleyNoise(cells: number) {
+  const points = new Float32Array(cells * cells * cells * 3)
+  let seed = 2654435761
+  const rand = () => {
+    seed = (seed * 1664525 + 1013904223) >>> 0
+    return seed / 4294967296
+  }
+  for (let index = 0; index < points.length; index += 1) points[index] = rand()
+
+  return (x: number, y: number, z: number) => {
+    const px = x * cells
+    const py = y * cells
+    const pz = z * cells
+    const cellX = Math.floor(px)
+    const cellY = Math.floor(py)
+    const cellZ = Math.floor(pz)
+    let minDistSq = Infinity
+    for (let dz = -1; dz <= 1; dz += 1) {
+      for (let dy = -1; dy <= 1; dy += 1) {
+        for (let dx = -1; dx <= 1; dx += 1) {
+          const gridX = (cellX + dx + cells) % cells
+          const gridY = (cellY + dy + cells) % cells
+          const gridZ = (cellZ + dz + cells) % cells
+          const pointIndex = ((gridZ * cells + gridY) * cells + gridX) * 3
+          const featureX = cellX + dx + points[pointIndex]
+          const featureY = cellY + dy + points[pointIndex + 1]
+          const featureZ = cellZ + dz + points[pointIndex + 2]
+          const distX = px - featureX
+          const distY = py - featureY
+          const distZ = pz - featureZ
+          const distSq = distX * distX + distY * distY + distZ * distZ
+          if (distSq < minDistSq) minDistSq = distSq
+        }
+      }
+    }
+    return Math.min(Math.sqrt(minDistSq) / 0.87, 1)
+  }
+}
+
+// R 通道：Perlin-Worley 基础形状；G 通道：高频 Worley 细节（用于边缘侵蚀）
+function createCloudDensityTexture(size = 96) {
+  const data = new Uint8Array(size * size * size * 2)
+  const perlin = new ImprovedNoise()
+  const worleyShape = createWorleyNoise(4)
+  const worleyDetailA = createWorleyNoise(8)
+  const worleyDetailB = createWorleyNoise(16)
+
+  let dataIndex = 0
+  for (let zIndex = 0; zIndex < size; zIndex += 1) {
+    const normalizedZ = zIndex / size
+    for (let yIndex = 0; yIndex < size; yIndex += 1) {
+      const normalizedY = yIndex / size
+      for (let xIndex = 0; xIndex < size; xIndex += 1) {
+        const normalizedX = xIndex / size
+
+        const perlinBase = (perlin.noise(normalizedX * 2, normalizedY * 2, normalizedZ * 2) * 0.5 + 0.5) * 0.55
+          + (perlin.noise(normalizedX * 4 + 9.2, normalizedY * 4 + 1.3, normalizedZ * 4 + 5.7) * 0.5 + 0.5) * 0.3
+          + (perlin.noise(normalizedX * 8 + 4.1, normalizedY * 8 + 7.9, normalizedZ * 8 + 2.6) * 0.5 + 0.5) * 0.15
+        const worley = 1 - worleyShape(normalizedX, normalizedY, normalizedZ)
+        // Perlin-Worley remap：产生带孔洞和团块边界的云体基础形状
+        const shape = THREE.MathUtils.clamp(
+          (perlinBase - (1 - worley)) / Math.max(worley, 0.05),
+          0,
+          1,
+        )
+        const detail = THREE.MathUtils.clamp(
+          (1 - worleyDetailA(normalizedX, normalizedY, normalizedZ)) * 0.6
+            + (1 - worleyDetailB(normalizedX, normalizedY, normalizedZ)) * 0.4,
+          0,
+          1,
+        )
+
+        data[dataIndex] = Math.round(shape * 255)
+        data[dataIndex + 1] = Math.round(detail * 255)
+        dataIndex += 2
+      }
+    }
+  }
+
+  const texture = new THREE.Data3DTexture(data, size, size, size)
+  texture.format = THREE.RGFormat
+  texture.minFilter = THREE.LinearFilter
+  texture.magFilter = THREE.LinearFilter
+  texture.wrapS = THREE.MirroredRepeatWrapping
+  texture.wrapT = THREE.MirroredRepeatWrapping
+  texture.wrapR = THREE.MirroredRepeatWrapping
+  texture.unpackAlignment = 1
+  texture.needsUpdate = true
+  return texture
+}
+
+function createVolumetricCloud(
+  radius: number,
+  modelHeight: number,
+  sunDirection: THREE.Vector3,
+): CloudVolume {
+  const texture = createCloudDensityTexture()
+  const cloudCoverage = uniform(DEFAULT_CLOUD_SETTINGS.coverage)
+  const cloudDensity = uniform(DEFAULT_CLOUD_SETTINGS.density)
+  const cloudSize = uniform(DEFAULT_CLOUD_SETTINGS.scale)
+  const cloudSunDirection = uniform(sunDirection.clone().normalize())
+  const cloudSteps = uniform(56)
+  const cloudTexture = texture3D(texture, null, 0)
+  const windDirection = vec3(0.94, 0.0, 0.34)
+
+  const cameraLocal = varying(vec3(modelWorldMatrixInverse.mul(vec4(cameraPosition, 1.0))))
+  const viewDirection = varying(positionGeometry.sub(cameraLocal)).normalize()
+
+  const cloudNode = Fn(() => {
+    const scattering = vec3(0).toVar()
+    const transmittance = float(1).toVar()
+    const extinction = float(28.0)
+    const stepLength = float(1.4).div(cloudSteps)
+
+    const sunColor = vec3(1.45, 1.28, 1.06)
+    const skyAmbient = vec3(0.58, 0.68, 0.85)
+    const groundAmbient = vec3(0.3, 0.33, 0.4)
+
+    // 前向散射（HG 近似）：看向太阳方向时云边更亮，形成银边
+    const phase = float(0.55).add(
+      pow(clamp(dot(viewDirection, cloudSunDirection), 0, 1), 6).mul(1.4),
+    )
+
+    RaymarchingBox(cloudSteps, ({ positionRay }) => {
+      const pos01 = positionRay.add(0.5)
+      const sampleFreq = float(11.2).div(cloudSize)
+      const uvw = pos01
+        .mul(vec3(sampleFreq, sampleFreq.mul(1.6), sampleFreq))
+        .add(time.mul(0.015).mul(windDirection))
+      const shape = cloudTexture.sample(uvw).r
+      const detail = cloudTexture.sample(
+        uvw.mul(3.1).add(vec3(0.37, 0.11, 0.71)),
+      ).g
+
+      // 高度整形：云底平、云顶圆
+      const heightFraction = pos01.y
+      const heightFactor = smoothstep(0.03, 0.28, heightFraction)
+        .mul(float(1).sub(smoothstep(0.62, 1.0, heightFraction)))
+      // 水平边缘淡出，避免盒体边界露馅
+      const rimFade = smoothstep(0.0, 0.1, pos01.x)
+        .mul(float(1).sub(smoothstep(0.9, 1.0, pos01.x)))
+        .mul(smoothstep(0.0, 0.1, pos01.z))
+        .mul(float(1).sub(smoothstep(0.9, 1.0, pos01.z)))
+
+      const coverageThreshold = float(0.5).sub(cloudCoverage.mul(0.36))
+      const densityBase = clamp(
+        shape.sub(coverageThreshold).div(float(1).sub(coverageThreshold)),
+        0,
+        1,
+      )
+      // 高频细节侵蚀：稀疏区域的云边被打碎，形成絮状边缘
+      const eroded = clamp(
+        densityBase.sub(detail.mul(0.28).mul(float(1).sub(densityBase))),
+        0,
+        1,
+      )
+      const density = eroded.mul(heightFactor).mul(rimFade)
+
+      // 向太阳方向二次步进，估算光在云内的透射（Beer-Lambert 自阴影）
+      const sunStep = cloudSunDirection.mul(0.045)
+      const lightDensity = float(0).toVar()
+      Loop(5, ({ i }) => {
+        const lightUvw = uvw.add(sunStep.mul(float(i).add(1.0)))
+        lightDensity.addAssign(cloudTexture.sample(lightUvw).r)
+      })
+      const lightTransmittance = exp(lightDensity.mul(extinction).mul(-0.045))
+      // 粉末效应：云边缘即使背光也不会死黑
+      const powder = float(1).sub(exp(density.mul(-3.0)))
+
+      const ambient = mix(groundAmbient, skyAmbient, heightFraction)
+      const stepLight = sunColor
+        .mul(lightTransmittance)
+        .mul(powder)
+        .mul(phase)
+        .add(ambient.mul(0.9))
+      const sigma = density.mul(cloudDensity).mul(extinction)
+      const stepTransmittance = exp(sigma.mul(stepLength).negate())
+
+      scattering.addAssign(
+        transmittance.mul(stepLight).mul(float(1).sub(stepTransmittance)),
+      )
+      transmittance.mulAssign(stepTransmittance)
+
+      If(transmittance.lessThan(0.02), () => Break())
+    })
+
+    const alpha = float(1).sub(transmittance)
+    const cloudColor = scattering.div(alpha.add(0.0001))
+    const visibleAlpha = clamp(alpha.mul(20.0), 0, 0.82)
+    return vec4(cloudColor, visibleAlpha)
+  })()
+
+  const material = new NodeMaterial()
+  material.colorNode = cloudNode
+  material.side = THREE.FrontSide
+  material.transparent = true
+  material.depthTest = true
+  material.depthWrite = false
+  material.fog = false
+  material.lights = false
+
+  const mesh = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), material)
+  mesh.name = 'Volumetric cloud layer'
+  mesh.renderOrder = 2
+  const cloudAltitude = modelHeight * 0.57
+  const cloudThickness = modelHeight * 1.0
+  const elevationRange = modelHeight * 0.8
+  mesh.scale.set(radius * 1.6, cloudThickness, radius * 1.6)
+  mesh.position.set(0, cloudAltitude, 0)
+
+  const baseElevation = mesh.position.y
+  const setSettings = (settings: CloudSettings) => {
+    cloudCoverage.value = settings.coverage
+    cloudDensity.value = settings.density
+    cloudSize.value = settings.scale
+    mesh.visible = settings.enabled
+    mesh.position.y = baseElevation + (settings.elevation - 0.45) * elevationRange
+  }
+
+  const setSunDirection = (direction: THREE.Vector3) => {
+    cloudSunDirection.value.copy(direction).normalize()
+  }
+
+  return { mesh, texture, material, setSettings, setSunDirection }
+}
+
 function applyProfileMaterialTuning(material: THREE.Material, profile: BlenderProfile | null) {
   if (!material) return
   const tuning = profile?.webgpuMaterials?.find((entry) => entry.name === material.name)
@@ -197,6 +473,7 @@ function App() {
   const viewerRef = useRef<ViewerHandle | null>(null)
   const [activeView, setActiveView] = useState<ViewId>('overview')
   const [autoRotate, setAutoRotate] = useState(false)
+  const [cloudSettings, setCloudSettings] = useState<CloudSettings>(DEFAULT_CLOUD_SETTINGS)
   const [status, setStatus] = useState('准备渲染')
   const [hasError, setHasError] = useState(false)
 
@@ -209,8 +486,9 @@ function App() {
     let renderer: WebGPURenderer | null = null
     let controls: OrbitControls | null = null
     let trackpadPanHandler: ((event: WheelEvent) => void) | null = null
-    let backgroundTexture: THREE.Texture | null = null
     let environmentTexture: THREE.Texture | null = null
+    let cloudVolume: CloudVolume | null = null
+    let pendingCloudSettings = DEFAULT_CLOUD_SETTINGS
     let modelOffset = new THREE.Vector3()
     let cameraProfiles: CameraProfile[] = []
     let defaultCameraProfile: CameraProfile | null = null
@@ -222,6 +500,23 @@ function App() {
     scene.background = new THREE.Color(0x9bb3c6)
     const fog = new THREE.Fog(0x9bb3c6, 70, 240)
     scene.fog = fog
+
+    const sky = new SkyMesh()
+    sky.scale.setScalar(10000)
+    sky.turbidity.value = 1.8
+    sky.rayleigh.value = 1.05
+    sky.mieCoefficient.value = 0.0035
+    sky.mieDirectionalG.value = 0.78
+    sky.sunPosition.value.set(-0.7, 0.35, 0.35).normalize()
+    sky.cloudCoverage.value = 0
+    sky.cloudDensity.value = 0
+    sky.showSunDisc.value = 0
+    const applyCloudSettings = (settings: CloudSettings) => {
+      pendingCloudSettings = settings
+      cloudVolume?.setSettings(settings)
+    }
+    applyCloudSettings(DEFAULT_CLOUD_SETTINGS)
+    scene.add(sky)
 
     const camera = new THREE.PerspectiveCamera(48, 1, 0.08, 1000)
     camera.position.set(18, 12, 24)
@@ -355,6 +650,7 @@ function App() {
         webgpuRenderer.toneMapping = THREE.NeutralToneMapping
         webgpuRenderer.toneMappingExposure = renderExposure
         webgpuRenderer.shadowMap.enabled = true
+        scene.backgroundIntensity = 0.68
         scene.environmentIntensity = 1.18
         mount.appendChild(webgpuRenderer.domElement)
 
@@ -375,23 +671,6 @@ function App() {
           capture: true,
           passive: false,
         })
-
-        const backgroundLoader = new THREE.TextureLoader()
-        backgroundLoader.load(
-          '/assets/sky.jpg',
-          (texture) => {
-            if (disposed) {
-              texture.dispose()
-              return
-            }
-            texture.colorSpace = THREE.SRGBColorSpace
-            texture.mapping = THREE.EquirectangularReflectionMapping
-            backgroundTexture = texture
-            scene.background = texture
-          },
-          undefined,
-          () => setStatus('天空已载入，正在准备建筑'),
-        )
 
         const environmentLoader = new EXRLoader()
         environmentLoader.load(
@@ -474,6 +753,10 @@ function App() {
               if (direction) sun.position.copy(direction).multiplyScalar(-100)
             }
 
+            cloudVolume = createVolumetricCloud(radius, size.y, sun.position)
+            applyCloudSettings(cloudSettingsRef.current)
+            scene.add(cloudVolume.mesh)
+
             profileFillLights = (profile?.lights || [])
               .filter((source) => source !== mainSun && source.type === 'SUN' && source.enabled !== false)
               .map((source) => {
@@ -525,7 +808,12 @@ function App() {
                 : (profile?.camera ? [profile.camera] : [])
             ).filter((source) => source.location && source.matrixWorld)
             defaultCameraProfile = profile?.camera || cameraProfiles[0] || null
-            viewerRef.current = { controls: activeControls, radius, applyView }
+            viewerRef.current = {
+              controls: activeControls,
+              radius,
+              applyView,
+              setCloudSettings: applyCloudSettings,
+            }
             applyView('overview')
             setHasError(false)
             setStatus('南京数智城 A 地块 · Blender 还原')
@@ -582,7 +870,14 @@ function App() {
       controls?.dispose()
       profileFillLights.forEach(({ light, target }) => scene.remove(light, target))
       if (modelRoot) disposeObject(modelRoot)
-      backgroundTexture?.dispose()
+      if (cloudVolume) {
+        scene.remove(cloudVolume.mesh)
+        cloudVolume.mesh.geometry.dispose()
+        cloudVolume.material.dispose()
+        cloudVolume.texture.dispose()
+      }
+      sky.geometry.dispose()
+      sky.material.dispose()
       environmentTexture?.dispose()
       renderer?.dispose()
       if (renderer?.domElement && mount.contains(renderer.domElement)) {
@@ -595,6 +890,13 @@ function App() {
   useEffect(() => {
     if (viewerRef.current?.controls) viewerRef.current.controls.autoRotate = autoRotate
   }, [autoRotate])
+
+  const cloudSettingsRef = useRef(cloudSettings)
+
+  useEffect(() => {
+    cloudSettingsRef.current = cloudSettings
+    viewerRef.current?.setCloudSettings(cloudSettings)
+  }, [cloudSettings])
 
   const chooseView = (viewId: ViewId) => {
     setActiveView(viewId)
@@ -645,6 +947,84 @@ function App() {
         <p>城市界面与玻璃体量的日光还原</p>
         <span className="caption-coordinates">32°03′38″ N&nbsp;&nbsp;118°47′49″ E</span>
       </div>
+
+      <section className="sky-controls" aria-label="天空与云层控制">
+        <div className="sky-controls-heading">
+          <div>
+            <span className="sky-controls-kicker">SKY / CLOUDS</span>
+            <strong>程序化云层</strong>
+          </div>
+          <button
+            type="button"
+            className={`cloud-toggle${cloudSettings.enabled ? ' is-active' : ''}`}
+            aria-pressed={cloudSettings.enabled}
+            onClick={() => setCloudSettings((current) => ({ ...current, enabled: !current.enabled }))}
+          >
+            <span className="cloud-toggle-track"><span /></span>
+            <span>{cloudSettings.enabled ? 'ON' : 'OFF'}</span>
+          </button>
+        </div>
+        <label className="sky-slider">
+          <span><span>云量</span><output>{Math.round(cloudSettings.coverage * 100)}%</output></span>
+          <input
+            type="range"
+            min="0"
+            max="1"
+            step="0.01"
+            value={cloudSettings.coverage}
+            disabled={!cloudSettings.enabled}
+            onChange={(event) => setCloudSettings((current) => ({
+              ...current,
+              coverage: Number(event.target.value),
+            }))}
+          />
+        </label>
+        <label className="sky-slider">
+          <span><span>云密度</span><output>{Math.round(cloudSettings.density * 100)}%</output></span>
+          <input
+            type="range"
+            min="0"
+            max="1"
+            step="0.01"
+            value={cloudSettings.density}
+            disabled={!cloudSettings.enabled}
+            onChange={(event) => setCloudSettings((current) => ({
+              ...current,
+              density: Number(event.target.value),
+            }))}
+          />
+        </label>
+        <label className="sky-slider">
+          <span><span>云大小</span><output>{cloudSettings.scale.toFixed(1)}×</output></span>
+          <input
+            type="range"
+            min="0.5"
+            max="8"
+            step="0.1"
+            value={cloudSettings.scale}
+            disabled={!cloudSettings.enabled}
+            onChange={(event) => setCloudSettings((current) => ({
+              ...current,
+              scale: Number(event.target.value),
+            }))}
+          />
+        </label>
+        <label className="sky-slider">
+          <span><span>云高度</span><output>{Math.round(cloudSettings.elevation * 100)}%</output></span>
+          <input
+            type="range"
+            min="0.1"
+            max="0.9"
+            step="0.01"
+            value={cloudSettings.elevation}
+            disabled={!cloudSettings.enabled}
+            onChange={(event) => setCloudSettings((current) => ({
+              ...current,
+              elevation: Number(event.target.value),
+            }))}
+          />
+        </label>
+      </section>
 
       <section className="view-controls" aria-label="相机视角">
         <div className="controls-heading">
