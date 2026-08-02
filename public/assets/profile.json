@@ -1,0 +1,1392 @@
+{
+  "source": "南京数智城A地块-7-27.blend",
+  "renderer": {
+    "viewTransform": "Khronos PBR Neutral",
+    "look": "None",
+    "displayDevice": "sRGB",
+    "exposure": 0.44999998807907104,
+    "webExposure": 1.36,
+    "gamma": 1.0,
+    "matchCyclesMaterials": true,
+    "postContrast": 0.08,
+    "postSaturation": 0.0,
+    "postWhiteBalance": 0.0,
+    "postTint": 0.0,
+    "postHighlights": 0.0,
+    "postShadows": 0.05,
+    "lightEnergyScale": {
+      "sun": 0.3,
+      "point": 1.0,
+      "spot": 1.0,
+      "area": 1.0
+    },
+    "aoEnabled": true,
+    "aoStrength": 0.22,
+    "ssgiEnabled": false,
+    "ssgiStrength": 0.3,
+    "ssgiRadius": 10.0,
+    "shadow": {
+      "primaryOnly": true,
+      "secondaryDirectionalShadows": false,
+      "secondaryMapSize": 2048,
+      "secondaryBias": -0.0002,
+      "secondaryNormalBias": 0.01,
+      "secondaryRadius": 1.6,
+      "secondaryIntensity": 0.9,
+      "primaryLightName": "灯光_总览_03",
+      "size": 34.0,
+      "mapSize": 8192,
+      "bias": -0.00025,
+      "normalBias": 0.006,
+      "radius": 1.8,
+      "intensity": 0.65,
+      "transparentProjectedDecals": false
+    },
+    "ssrEnabled": false,
+    "ssrStrength": 0.7,
+    "ssrQuality": 0.78
+  },
+  "environment": {
+    "url": "/projects/nanjing-smart-city-a-7-27/clean-sky-blue-source.exr",
+    "flipY": false,
+    "visibleBackground": "texture",
+    "visibleBackgroundUrl": "/projects/nanjing-smart-city-a-7-27/clean-sky-blue-visible-full.jpg",
+    "visibleBackgroundFlipY": true,
+    "lightingEnvironment": "source",
+    "strength": 1.0,
+    "lightingStrength": 1.12,
+    "backgroundStrength": 1.0,
+    "ambientFill": 0.55,
+    "colorBias": "#b8d7ee",
+    "colorBiasAmount": 0.0,
+    "brightness": 0.0,
+    "contrast": 0.10000000149011612,
+    "rotation": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "mappingLocation": [
+      0.0,
+      0.0,
+      0.05999999865889549
+    ],
+    "backgroundColor": [
+      0.11,
+      0.3,
+      0.7
+    ],
+    "skyGradient": {
+      "zenith": [
+        0.05,
+        0.21,
+        0.56
+      ],
+      "horizon": [
+        0.155,
+        0.39,
+        0.75
+      ]
+    }
+  },
+  "atmosphere": {
+    "enabled": false
+  },
+  "camera": {
+    "name": "摄像机_总览_01",
+    "location": [
+      10.174759864807129,
+      -4.141190528869629,
+      -1.4251914024353027
+    ],
+    "matrixWorld": [
+      [
+        0.3537164330482483,
+        0.00961143895983696,
+        0.9353033304214478,
+        10.174759864807129
+      ],
+      [
+        0.9353492259979248,
+        -0.006373053882271051,
+        -0.3536682724952698,
+        -4.141190528869629
+      ],
+      [
+        0.0025614777114242315,
+        0.9999334812164307,
+        -0.011244305409491062,
+        -1.4251914024353027
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "lens": 32.0,
+    "sensorFit": "AUTO",
+    "sensorWidth": 36.0,
+    "sensorHeight": 24.0,
+    "shiftX": 0.0,
+    "shiftY": 0.0,
+    "clipStart": 0.0010000000474974513,
+    "clipEnd": 1000.0,
+    "focusDistance": 10.0,
+    "resolutionX": 2048,
+    "resolutionY": 1024,
+    "pixelAspectX": 1.0,
+    "pixelAspectY": 1.0
+  },
+  "cameraProfiles": [
+    {
+      "name": "摄像机_总览_01",
+      "location": [
+        10.174759864807129,
+        -4.141190528869629,
+        -1.4251914024353027
+      ],
+      "matrixWorld": [
+        [
+          0.3537164330482483,
+          0.00961143895983696,
+          0.9353033304214478,
+          10.174759864807129
+        ],
+        [
+          0.9353492259979248,
+          -0.006373053882271051,
+          -0.3536682724952698,
+          -4.141190528869629
+        ],
+        [
+          0.0025614777114242315,
+          0.9999334812164307,
+          -0.011244305409491062,
+          -1.4251914024353027
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "lens": 32.0,
+      "sensorFit": "AUTO",
+      "sensorWidth": 36.0,
+      "sensorHeight": 24.0,
+      "shiftX": 0.0,
+      "shiftY": 0.0,
+      "clipStart": 0.0010000000474974513,
+      "clipEnd": 1000.0,
+      "focusDistance": 10.0,
+      "resolutionX": 2048,
+      "resolutionY": 1024,
+      "pixelAspectX": 1.0,
+      "pixelAspectY": 1.0
+    },
+    {
+      "name": "摄像机_总览_02",
+      "location": [
+        -27.685867309570312,
+        -0.8967993259429932,
+        6.72600793838501
+      ],
+      "matrixWorld": [
+        [
+          0.07074932754039764,
+          0.18141640722751617,
+          -0.9808580875396729,
+          -27.685867309570312
+        ],
+        [
+          -0.997494101524353,
+          0.012867172248661518,
+          -0.0695694163441658,
+          -0.8967993259429932
+        ],
+        [
+          -1.631948265412575e-07,
+          0.9833222031593323,
+          0.1818721443414688,
+          6.72600793838501
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "lens": 25.0,
+      "sensorFit": "AUTO",
+      "sensorWidth": 36.0,
+      "sensorHeight": 24.0,
+      "shiftX": 0.0,
+      "shiftY": 0.0,
+      "clipStart": 0.10000000149011612,
+      "clipEnd": 1000.0,
+      "focusDistance": 5.974658966064453,
+      "resolutionX": 2048,
+      "resolutionY": 1024,
+      "pixelAspectX": 1.0,
+      "pixelAspectY": 1.0
+    },
+    {
+      "name": "摄像机_总览_03",
+      "location": [
+        3.2620179653167725,
+        -34.97900390625,
+        35.99306106567383
+      ],
+      "matrixWorld": [
+        [
+          0.9960925579071045,
+          -0.06324265897274017,
+          0.061643969267606735,
+          3.2620179653167725
+        ],
+        [
+          0.08831541985273361,
+          0.7133007049560547,
+          -0.6952714920043945,
+          -34.97900390625
+        ],
+        [
+          1.3152400413218857e-07,
+          0.6979988813400269,
+          0.7160988450050354,
+          35.99306106567383
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "lens": 50.0,
+      "sensorFit": "AUTO",
+      "sensorWidth": 36.0,
+      "sensorHeight": 24.0,
+      "shiftX": 0.0,
+      "shiftY": 0.0,
+      "clipStart": 0.10000000149011612,
+      "clipEnd": 1000.0,
+      "focusDistance": 10.0,
+      "resolutionX": 2048,
+      "resolutionY": 1024,
+      "pixelAspectX": 1.0,
+      "pixelAspectY": 1.0
+    },
+    {
+      "name": "摄像机_总览_04",
+      "location": [
+        9.243972778320312,
+        19.11054229736328,
+        5.015634059906006
+      ],
+      "matrixWorld": [
+        [
+          -0.876306414604187,
+          -0.14673569798469543,
+          0.4588635265827179,
+          9.243972778320312
+        ],
+        [
+          0.4817541837692261,
+          -0.26691073179244995,
+          0.8346685171127319,
+          19.11054229736328
+        ],
+        [
+          -7.153647629820625e-08,
+          0.9524847865104675,
+          0.30458611249923706,
+          5.015634059906006
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "lens": 50.0,
+      "sensorFit": "AUTO",
+      "sensorWidth": 36.0,
+      "sensorHeight": 24.0,
+      "shiftX": 0.0,
+      "shiftY": 0.0,
+      "clipStart": 0.10000000149011612,
+      "clipEnd": 1000.0,
+      "focusDistance": 10.0,
+      "resolutionX": 2048,
+      "resolutionY": 1024,
+      "pixelAspectX": 1.0,
+      "pixelAspectY": 1.0
+    },
+    {
+      "name": "摄像机_总览_05",
+      "location": [
+        19.357234954833984,
+        1.551071286201477,
+        0.24373477697372437
+      ],
+      "matrixWorld": [
+        [
+          -0.053498391062021255,
+          0.08124611526727676,
+          0.9952572584152222,
+          19.357234954833984
+        ],
+        [
+          0.9985679388046265,
+          0.004352409392595291,
+          0.053321048617362976,
+          1.551071286201477
+        ],
+        [
+          3.612532566421578e-07,
+          0.9966845512390137,
+          -0.08136261254549026,
+          0.24373477697372437
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "lens": 17.0,
+      "sensorFit": "AUTO",
+      "sensorWidth": 36.0,
+      "sensorHeight": 24.0,
+      "shiftX": 0.0,
+      "shiftY": 0.0,
+      "clipStart": 0.10000000149011612,
+      "clipEnd": 1000.0,
+      "focusDistance": 10.0,
+      "resolutionX": 2048,
+      "resolutionY": 1024,
+      "pixelAspectX": 1.0,
+      "pixelAspectY": 1.0
+    },
+    {
+      "name": "摄像机_总览_06",
+      "location": [
+        -3.2638301849365234,
+        14.653068542480469,
+        -1.5972096920013428
+      ],
+      "matrixWorld": [
+        [
+          -0.954577624797821,
+          -0.015942702069878578,
+          -0.2975355088710785,
+          -3.2638301849365234
+        ],
+        [
+          -0.29796233773231506,
+          0.05107628554105759,
+          0.953210175037384,
+          14.653068542480469
+        ],
+        [
+          2.6348027404310415e-07,
+          0.998567521572113,
+          -0.053506601601839066,
+          -1.5972096920013428
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "lens": 45.0,
+      "sensorFit": "AUTO",
+      "sensorWidth": 36.0,
+      "sensorHeight": 24.0,
+      "shiftX": 0.0,
+      "shiftY": 0.0,
+      "clipStart": 0.10000000149011612,
+      "clipEnd": 1000.0,
+      "focusDistance": 10.0,
+      "resolutionX": 2048,
+      "resolutionY": 1024,
+      "pixelAspectX": 1.0,
+      "pixelAspectY": 1.0
+    },
+    {
+      "name": "摄像机_总览_07",
+      "location": [
+        -12.437376022338867,
+        -0.549285352230072,
+        0.8037809133529663
+      ],
+      "matrixWorld": [
+        [
+          0.4384014308452606,
+          0.21742461621761322,
+          -0.8720841407775879,
+          -12.437376022338867
+        ],
+        [
+          -0.8987792730331421,
+          0.10605388879776001,
+          -0.42538025975227356,
+          -0.549285352230072
+        ],
+        [
+          -2.2566617019492696e-07,
+          0.9702984690666199,
+          0.2419109046459198,
+          0.8037809133529663
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "lens": 45.0,
+      "sensorFit": "AUTO",
+      "sensorWidth": 36.0,
+      "sensorHeight": 24.0,
+      "shiftX": 0.0,
+      "shiftY": 0.0,
+      "clipStart": 0.10000000149011612,
+      "clipEnd": 1000.0,
+      "focusDistance": 10.0,
+      "resolutionX": 2048,
+      "resolutionY": 1024,
+      "pixelAspectX": 1.0,
+      "pixelAspectY": 1.0
+    },
+    {
+      "name": "摄像机_总览_08",
+      "location": [
+        18.562414169311523,
+        -11.845458984375,
+        2.260636568069458
+      ],
+      "matrixWorld": [
+        [
+          0.5436294674873352,
+          -0.07216686755418777,
+          0.8362170457839966,
+          18.562414169311523
+        ],
+        [
+          0.8393253087997437,
+          0.046744897961616516,
+          -0.5416160225868225,
+          -11.845458984375
+        ],
+        [
+          -2.148863359252573e-06,
+          0.9962965846061707,
+          0.08598338812589645,
+          2.260636568069458
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "lens": 49.0,
+      "sensorFit": "AUTO",
+      "sensorWidth": 36.0,
+      "sensorHeight": 24.0,
+      "shiftX": 0.0,
+      "shiftY": 0.0,
+      "clipStart": 0.10000000149011612,
+      "clipEnd": 1000.0,
+      "focusDistance": 10.0,
+      "resolutionX": 2048,
+      "resolutionY": 1024,
+      "pixelAspectX": 1.0,
+      "pixelAspectY": 1.0
+    },
+    {
+      "name": "摄像机_总览_10",
+      "location": [
+        -3.669978141784668,
+        -17.25135040283203,
+        0.5586013793945312
+      ],
+      "matrixWorld": [
+        [
+          0.9960957169532776,
+          0.00431158859282732,
+          -0.08817452192306519,
+          -3.669978141784668
+        ],
+        [
+          -0.08827987313270569,
+          0.04864560440182686,
+          -0.9949071407318115,
+          -17.25135040283203
+        ],
+        [
+          -3.2720242870709626e-07,
+          0.9988067746162415,
+          0.04883630573749542,
+          0.5586013793945312
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "lens": 45.0,
+      "sensorFit": "AUTO",
+      "sensorWidth": 36.0,
+      "sensorHeight": 24.0,
+      "shiftX": 0.0,
+      "shiftY": 0.0,
+      "clipStart": 0.10000000149011612,
+      "clipEnd": 1000.0,
+      "focusDistance": 10.0,
+      "resolutionX": 2048,
+      "resolutionY": 1024,
+      "pixelAspectX": 1.0,
+      "pixelAspectY": 1.0
+    }
+  ],
+  "lights": [
+    {
+      "name": "灯光_总览_01",
+      "type": "SUN",
+      "enabled": true,
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "energy": 10.0,
+      "webIntensity": 2.2,
+      "location": [
+        -0.6885668635368347,
+        -0.1268422156572342,
+        47.32413101196289
+      ],
+      "rotationEuler": [
+        -1.519,
+        0.0,
+        0.692
+      ],
+      "matrixWorld": [
+        [
+          0.7699567079544067,
+          -0.03300629183650017,
+          -0.6372418999671936,
+          -0.6885668635368347
+        ],
+        [
+          0.6380960941314697,
+          0.03982694447040558,
+          0.7689260244369507,
+          -0.1268422156572342
+        ],
+        [
+          0.0,
+          -0.9986612796783447,
+          0.05172621086239815,
+          47.32413101196289
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "castShadow": true,
+      "normalize": true,
+      "angle": 0.009180432185530663,
+      "shadow_soft_size": 0.0
+    },
+    {
+      "name": "灯光_总览_02",
+      "type": "SUN",
+      "enabled": true,
+      "color": [
+        0.9097,
+        0.9099,
+        1.0
+      ],
+      "energy": 7.548834323883057,
+      "webIntensity": 1.6,
+      "location": [
+        -8.297164916992188,
+        11.947671890258789,
+        47.32413101196289
+      ],
+      "rotationEuler": [
+        0.0,
+        -0.3066,
+        0.692
+      ],
+      "matrixWorld": [
+        [
+          0.734049916267395,
+          -0.638096034526825,
+          -0.2323879897594452,
+          -8.297164916992188
+        ],
+        [
+          0.608338475227356,
+          0.7699567675590515,
+          -0.19258983433246613,
+          11.947671890258789
+        ],
+        [
+          0.30181950330734253,
+          0.0,
+          0.9533650875091553,
+          47.32413101196289
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "castShadow": true,
+      "normalize": true,
+      "angle": 0.6113184690475464,
+      "shadow_soft_size": 0.0
+    },
+    {
+      "name": "灯光_总览_03",
+      "type": "SUN",
+      "enabled": true,
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "energy": 13.600000381469727,
+      "webIntensity": 5.8,
+      "location": [
+        -22.862926483154297,
+        52.16342544555664,
+        60.875701904296875
+      ],
+      "rotationEuler": [
+        -0.7213,
+        -0.3346,
+        0.1141
+      ],
+      "matrixWorld": [
+        [
+          0.9383837580680847,
+          0.1299639344215393,
+          -0.32022687792778015,
+          -22.862926483154297
+        ],
+        [
+          0.1075473204255104,
+          0.770770251750946,
+          0.6279703974723816,
+          52.16342544555664
+        ],
+        [
+          0.32843485474586487,
+          -0.6237167716026306,
+          0.7093009948730469,
+          60.875701904296875
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "castShadow": true,
+      "normalize": true,
+      "angle": 0.05235987901687622,
+      "shadow_soft_size": 0.0
+    },
+    {
+      "name": "灯光_总览_04",
+      "type": "POINT",
+      "enabled": false,
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "energy": 3.4000000953674316,
+      "webIntensity": 0.27,
+      "location": [
+        -0.645504355430603,
+        7.361957550048828,
+        2.3241302967071533
+      ],
+      "rotationEuler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "matrixWorld": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.645504355430603
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          7.361957550048828
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          2.3241302967071533
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "castShadow": true,
+      "normalize": true,
+      "shadow_soft_size": 0.019999999552965164
+    },
+    {
+      "name": "灯光_总览_05",
+      "type": "SPOT",
+      "enabled": true,
+      "color": [
+        1.0,
+        0.7923,
+        0.4031
+      ],
+      "energy": 1360.0,
+      "webIntensity": 0.65,
+      "location": [
+        -42.0194091796875,
+        32.044918060302734,
+        20.443113327026367
+      ],
+      "rotationEuler": [
+        -0.9818,
+        -0.8232,
+        0.4585
+      ],
+      "matrixWorld": [
+        [
+          0.6096310615539551,
+          0.30090200901031494,
+          -0.7333539128303528,
+          -42.0194091796875
+        ],
+        [
+          0.3009019196033478,
+          0.7680604457855225,
+          0.5652797222137451,
+          32.044918060302734
+        ],
+        [
+          0.7333539724349976,
+          -0.5652796626091003,
+          0.3776915371417999,
+          20.443113327026367
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "castShadow": true,
+      "normalize": true,
+      "shadow_soft_size": 0.0,
+      "spot_size": 0.7853981852531433,
+      "spot_blend": 0.15000000596046448
+    },
+    {
+      "name": "灯光_总览_06",
+      "type": "AREA",
+      "enabled": true,
+      "color": [
+        0.4021,
+        0.6607,
+        1.0
+      ],
+      "energy": 1.3600000143051147,
+      "webIntensity": 0.1,
+      "location": [
+        -3.5741090774536133,
+        -5.746410369873047,
+        -1.3865725994110107
+      ],
+      "rotationEuler": [
+        2.125,
+        -0.4596,
+        -0.7951
+      ],
+      "matrixWorld": [
+        [
+          0.6275739669799805,
+          -0.6398193836212158,
+          -0.44360119104385376,
+          -3.5741090774536133
+        ],
+        [
+          -0.639819324016571,
+          -0.09919501096010208,
+          -0.7620968222618103,
+          -5.746410369873047
+        ],
+        [
+          0.4436013102531433,
+          0.7620967626571655,
+          -0.471621036529541,
+          -1.3865725994110107
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "castShadow": true,
+      "normalize": true,
+      "shadow_soft_size": 0.0,
+      "shape": "SQUARE",
+      "size": 4.044816017150879,
+      "size_y": 1.0
+    },
+    {
+      "name": "面光",
+      "type": "AREA",
+      "enabled": true,
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "energy": 50.0,
+      "webIntensity": 0.08,
+      "location": [
+        8.426563262939453,
+        -5.153776168823242,
+        1.2206469774246216
+      ],
+      "rotationEuler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "matrixWorld": [
+        [
+          0.9087979793548584,
+          0.13134585320949554,
+          0.39602330327033997,
+          8.426563262939453
+        ],
+        [
+          0.13134585320949554,
+          0.8108404278755188,
+          -0.5703385472297668,
+          -5.153776168823242
+        ],
+        [
+          -0.39602330327033997,
+          0.5703385472297668,
+          0.7196384072303772,
+          1.2206469774246216
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "castShadow": true,
+      "normalize": true,
+      "shadow_soft_size": 0.0,
+      "shape": "DISK",
+      "size": 6.059999942779541,
+      "size_y": 1.0
+    }
+  ],
+  "reflectionProbes": [
+    {
+      "name": "主塔楼局部场景反射",
+      "enabled": true,
+      "coordinateSystem": "blender",
+      "position": [
+        4.383947849273682,
+        1.3643877506256104,
+        1.9782114028930664
+      ],
+      "near": 0.02,
+      "far": 120.0,
+      "resolution": 512,
+      "intensity": 0.85,
+      "objectNames": [
+        "a1玻璃外墙",
+        "a2玻璃外墙",
+        "a2楼层内结构",
+        "a2玻璃层",
+        "a2&a3连廊",
+        "a3玻璃外层.001",
+        "a4玻璃外层.001",
+        "a3&a4连廊玻璃外层"
+      ],
+      "materialNames": [
+        "材质_046_玻璃透明",
+        "材质_049_玻璃透明",
+        "材质_050_玻璃透明",
+        "材质_051_玻璃透明",
+        "材质_055_玻璃透明"
+      ]
+    }
+  ],
+  "webgpuMaterials": [
+    {
+      "name": "材质_048_玻璃透明",
+      "role": "thin-transparent-roof",
+      "replaceUnsupportedGraph": true,
+      "color": "#6f9ab8",
+      "metalness": 0.0,
+      "roughness": 0.05,
+      "transmission": 1.0,
+      "glassShadowDensity": 0.06,
+      "diffuseBounce": 0.1,
+      "ior": 2.333,
+      "thickness": 0.0,
+      "opacity": 1.0,
+      "envMapIntensity": 1.25,
+      "transparent": false,
+      "depthWrite": true,
+      "forceSinglePass": false,
+      "doubleSided": true,
+      "blenderLayerWeightGlass": {
+        "version": 1,
+        "layerIors": [
+          1.5,
+          10.0,
+          50.0
+        ],
+        "layerColors": [
+          [
+            0.672668,
+            0.868893,
+            1.046067
+          ],
+          [
+            0.0863964,
+            0.110466,
+            0.122896
+          ],
+          [
+            0.396399,
+            0.481469,
+            0.5011
+          ]
+        ],
+        "innerBlend": 0.5,
+        "outerBlend": 0.54
+      }
+    },
+    {
+      "name": "材质_046_玻璃透明",
+      "role": "cycles-curtain-wall-equivalent",
+      "overrideMissingInputs": true,
+      "color": "#9db8be",
+      "metalness": 0.05,
+      "roughness": 0.1,
+      "transmission": 0.54,
+      "glassShadowDensity": 0.12,
+      "diffuseBounce": 0.15,
+      "ior": 1.5,
+      "thickness": 0.006,
+      "opacity": 1.0,
+      "envMapIntensity": 1.48,
+      "clearcoat": 0.48,
+      "clearcoatRoughness": 0.045,
+      "specularIntensity": 1.0,
+      "iridescence": 0.0,
+      "sheen": 0.0,
+      "transparent": false,
+      "depthWrite": true,
+      "forceSinglePass": false,
+      "doubleSided": true
+    },
+    {
+      "name": "材质_047_玻璃透明",
+      "role": "cycles-silver-gray-lattice-equivalent",
+      "overrideMissingInputs": true,
+      "color": "#a3a9ad",
+      "metalness": 0.32,
+      "roughness": 0.36,
+      "transmission": 0.0,
+      "opaqueShadowCaster": true,
+      "opacity": 1.0,
+      "envMapIntensity": 1.18,
+      "clearcoat": 0.18,
+      "clearcoatRoughness": 0.11,
+      "specularIntensity": 0.9,
+      "iridescence": 0.0,
+      "sheen": 0.0,
+      "transparent": false,
+      "depthWrite": true,
+      "forceSinglePass": false,
+      "doubleSided": true
+    },
+    {
+      "name": "材质_049_玻璃透明",
+      "role": "cycles-textured-glass-equivalent",
+      "overrideMissingInputs": true,
+      "color": "#b9ccd1",
+      "metalness": 0.06,
+      "roughness": 0.1,
+      "transmission": 0.58,
+      "glassShadowDensity": 0.1,
+      "diffuseBounce": 0.16,
+      "ior": 1.5,
+      "thickness": 0.006,
+      "opacity": 1.0,
+      "envMapIntensity": 1.34,
+      "clearcoat": 0.52,
+      "clearcoatRoughness": 0.04,
+      "specularIntensity": 1.0,
+      "iridescence": 0.0,
+      "sheen": 0.0,
+      "transparent": false,
+      "depthWrite": true,
+      "forceSinglePass": false,
+      "doubleSided": true
+    },
+    {
+      "name": "材质_050_玻璃透明",
+      "role": "cycles-textured-glass-equivalent",
+      "overrideMissingInputs": true,
+      "color": "#a7b8bd",
+      "metalness": 0.05,
+      "roughness": 0.08,
+      "transmission": 0.58,
+      "glassShadowDensity": 0.08,
+      "diffuseBounce": 0.12,
+      "ior": 1.5,
+      "thickness": 0.006,
+      "opacity": 1.0,
+      "envMapIntensity": 1.24,
+      "clearcoat": 0.55,
+      "clearcoatRoughness": 0.038,
+      "specularIntensity": 1.0,
+      "iridescence": 0.0,
+      "sheen": 0.0,
+      "transparent": false,
+      "depthWrite": true,
+      "forceSinglePass": false,
+      "doubleSided": true
+    },
+    {
+      "name": "材质_051_玻璃透明",
+      "role": "cycles-curtain-wall-equivalent",
+      "overrideMissingInputs": true,
+      "color": "#9db8be",
+      "metalness": 0.05,
+      "roughness": 0.1,
+      "transmission": 0.54,
+      "glassShadowDensity": 0.12,
+      "diffuseBounce": 0.15,
+      "ior": 1.5,
+      "thickness": 0.008,
+      "opacity": 1.0,
+      "envMapIntensity": 1.48,
+      "clearcoat": 0.5,
+      "clearcoatRoughness": 0.045,
+      "specularIntensity": 1.0,
+      "iridescence": 0.0,
+      "sheen": 0.0,
+      "transparent": false,
+      "depthWrite": true,
+      "forceSinglePass": false,
+      "doubleSided": true
+    },
+    {
+      "name": "材质_055_玻璃透明",
+      "role": "cycles-textured-glass-equivalent",
+      "overrideMissingInputs": true,
+      "color": "#b5c2c5",
+      "metalness": 0.06,
+      "roughness": 0.09,
+      "transmission": 0.56,
+      "glassShadowDensity": 0.12,
+      "diffuseBounce": 0.14,
+      "ior": 1.5,
+      "thickness": 0.007,
+      "opacity": 1.0,
+      "envMapIntensity": 1.25,
+      "clearcoat": 0.55,
+      "clearcoatRoughness": 0.04,
+      "specularIntensity": 1.0,
+      "iridescence": 0.0,
+      "sheen": 0.0,
+      "transparent": false,
+      "depthWrite": true,
+      "forceSinglePass": false,
+      "doubleSided": true
+    },
+    {
+      "name": "材质_003_发光",
+      "role": "blender-constant-ior-recovery",
+      "overrideMissingInputs": true,
+      "ior": 1.4500000476837158
+    },
+    {
+      "name": "材质_012_发光",
+      "role": "blender-constant-ior-recovery",
+      "overrideMissingInputs": true,
+      "ior": 1.4500000476837158
+    },
+    {
+      "name": "材质_园区门牌_发光",
+      "role": "blender-constant-ior-recovery",
+      "overrideMissingInputs": true,
+      "ior": 1.4500000476837158
+    },
+    {
+      "name": "材质_远景_发光",
+      "role": "blender-constant-ior-recovery",
+      "overrideMissingInputs": true,
+      "ior": 1.4500000476837158
+    },
+    {
+      "name": "材质_道路_发光_04",
+      "role": "blender-constant-ior-recovery",
+      "overrideMissingInputs": true,
+      "ior": 1.4500000476837158
+    },
+    {
+      "name": "材质_道路_发光_03",
+      "role": "blender-constant-ior-recovery",
+      "overrideMissingInputs": true,
+      "ior": 1.4500000476837158
+    },
+    {
+      "name": "材质_道路_发光_02",
+      "role": "blender-constant-ior-recovery",
+      "overrideMissingInputs": true,
+      "ior": 1.4500000476837158
+    },
+    {
+      "name": "材质_场地区块_发光",
+      "role": "blender-constant-ior-recovery",
+      "overrideMissingInputs": true,
+      "ior": 1.4500000476837158
+    },
+    {
+      "name": "材质_停车设施_发光",
+      "role": "blender-constant-ior-recovery",
+      "overrideMissingInputs": true,
+      "ior": 1.4500000476837158
+    },
+    {
+      "name": "材质_场地区块_绿化_02",
+      "role": "reference-main-landscaping",
+      "replaceUnsupportedGraph": true,
+      "replacementMaterial": "standard",
+      "overrideMissingInputs": true,
+      "color": "#46572a",
+      "metalness": 0.0,
+      "roughness": 0.95,
+      "normalScale": 0.18,
+      "envMapIntensity": 0.45,
+      "disableBaseColorMap": true
+    },
+    {
+      "name": "材质_远景_道路标线白",
+      "role": "reference-foreground-road",
+      "overrideMissingInputs": true,
+      "normalScale": 0.25,
+      "diffuseBounce": 0.12,
+      "envMapIntensity": 0.65
+    }
+  ],
+  "webgpuObjectMaterials": [
+    {
+      "objectNames": [
+        "a1玻璃外墙"
+      ],
+      "materialNames": [
+        "材质_051_玻璃透明"
+      ],
+      "role": "source-glass-partial-shadow",
+      "glassShadowDensity": 0.12
+    },
+    {
+      "objectNames": [
+        "a2玻璃层"
+      ],
+      "materialNames": [
+        "材质_055_玻璃透明"
+      ],
+      "role": "source-glass-partial-shadow",
+      "glassShadowDensity": 0.12
+    },
+    {
+      "objectNames": [
+        "a2玻璃外墙"
+      ],
+      "materialNames": [
+        "材质_046_玻璃透明",
+        "材质_051_玻璃透明"
+      ],
+      "role": "source-glass-partial-shadow",
+      "glassShadowDensity": 0.12
+    },
+    {
+      "objectNames": [
+        "a2楼层内结构",
+        "a3玻璃外层.001",
+        "a4玻璃外层.001",
+        "a3&a4连廊玻璃外层"
+      ],
+      "materialNames": [
+        "材质_049_玻璃透明"
+      ],
+      "role": "source-glass-partial-shadow",
+      "glassShadowDensity": 0.1
+    },
+    {
+      "objectNames": [
+        "a2&a3连廊"
+      ],
+      "materialNames": [
+        "材质_050_玻璃透明"
+      ],
+      "role": "source-glass-partial-shadow",
+      "glassShadowDensity": 0.08
+    },
+    {
+      "objectNames": [
+        "场地区块_近景建筑群_01",
+        "场地区块_近景建筑群_02"
+      ],
+      "materialNames": [
+        "材质_场地区块_玻璃透明"
+      ],
+      "role": "near-city-alpha",
+      "alphaShadowCoverage": 0.4,
+      "depthPrepass": true,
+      "forceSinglePass": true,
+      "doubleSided": true
+    },
+    {
+      "objectNames": [
+        "园区门牌_门牌",
+        "网格_园区门牌_门牌",
+        "网格_园区门牌_门牌_1"
+      ],
+      "materialNames": [
+        "材质_园区门牌_浅色建筑"
+      ],
+      "role": "reference-stone-sign",
+      "overrideMissingInputs": true,
+      "color": "#ffffff",
+      "metalness": 0.0,
+      "roughness": 0.72,
+      "envMapIntensity": 0.55,
+      "emissive": "#9b958a",
+      "emissiveIntensity": 0.32,
+      "disableEmissiveMap": true
+    },
+    {
+      "objectNames": [
+        "道路_马路_01"
+      ],
+      "materialNames": [
+        "材质_远景_道路标线白"
+      ],
+      "role": "reference-foreground-road",
+      "overrideMissingInputs": true,
+      "color": "#edf1fd",
+      "diffuseBounce": 0.22,
+      "envMapIntensity": 0.65
+    },
+    {
+      "objectNames": [
+        "道路_马路_02"
+      ],
+      "materialNames": [
+        "材质_场地区块_道路标线白_02"
+      ],
+      "role": "reference-foreground-road",
+      "diffuseBounce": 0.16,
+      "envMapIntensity": 0.65
+    },
+    {
+      "objectNames": [
+        "场地区块_主建筑园区路面_01",
+        "道路_地面"
+      ],
+      "materialNames": [
+        "材质_道路_浅色建筑"
+      ],
+      "role": "reference-main-roads",
+      "diffuseBounce": 0.18,
+      "envMapIntensity": 0.65
+    },
+    {
+      "objectNames": [
+        "道路_踢脚线_02"
+      ],
+      "materialNames": [
+        "材质_道路_浅色建筑"
+      ],
+      "role": "reference-curb",
+      "overrideMissingInputs": true,
+      "color": "#d4d8db",
+      "metalness": 0.0,
+      "roughness": 0.72,
+      "diffuseBounce": 0.16,
+      "envMapIntensity": 0.65
+    },
+    {
+      "objectNames": [
+        "场地区块_主建筑园区路面_02"
+      ],
+      "materialNames": [
+        "材质_场地区块_绿化_02"
+      ],
+      "role": "reference-main-landscaping",
+      "replaceUnsupportedGraph": true,
+      "replacementMaterial": "standard",
+      "overrideMissingInputs": true,
+      "color": "#2b3d0b",
+      "metalness": 1.0,
+      "roughness": 1.0,
+      "normalScale": 0.18,
+      "envMapIntensity": 0.55,
+      "disableBaseColorMap": true
+    }
+  ]
+}
